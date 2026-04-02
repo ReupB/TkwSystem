@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TKW System | Soluções Digitais Inteligentes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "on-surface-variant": "#e7bdb7",
+          "inverse-primary": "#c0000a",
+          "on-primary-fixed": "#410001",
+          "surface-variant": "#353534",
+          "tertiary": "#68d3fc",
+          "on-tertiary-fixed": "#001f29",
+          "on-secondary-fixed": "#1c1b1b",
+          "on-background": "#e5e2e1",
+          "secondary-container": "#474746",
+          "on-error-container": "#ffdad6",
+          "on-tertiary": "#003545",
+          "error": "#ffb4ab",
+          "on-primary": "#690003",
+          "surface-tint": "#ffb4aa",
+          "surface-container": "#201f1f",
+          "background": "#131313",
+          "tertiary-fixed": "#bbe9ff",
+          "primary-container": "#ff5545",
+          "surface-container-high": "#2a2a2a",
+          "on-primary-fixed-variant": "#930005",
+          "inverse-on-surface": "#313030",
+          "on-secondary": "#313030",
+          "primary": "#ffb4aa",
+          "outline-variant": "#5d3f3b",
+          "on-secondary-container": "#b7b5b4",
+          "surface-dim": "#131313",
+          "surface": "#131313",
+          "on-primary-container": "#5c0002",
+          "tertiary-container": "#1d9cc3",
+          "primary-fixed-dim": "#ffb4aa",
+          "inverse-surface": "#e5e2e1",
+          "on-tertiary-container": "#002e3c",
+          "on-surface": "#e5e2e1",
+          "outline": "#ad8883",
+          "error-container": "#93000a",
+          "surface-container-highest": "#353534",
+          "secondary-fixed-dim": "#c8c6c5",
+          "secondary-fixed": "#e5e2e1",
+          "primary-fixed": "#ffdad5",
+          "on-error": "#690005",
+          "surface-container-lowest": "#0e0e0e",
+          "surface-container-low": "#1c1b1b",
+          "on-tertiary-fixed-variant": "#004d63",
+          "surface-bright": "#3a3939",
+          "secondary": "#c8c6c5",
+          "on-secondary-fixed-variant": "#474746",
+          "tertiary-fixed-dim": "#68d3fc"
+        },
+        fontFamily: {
+          "headline": ["Plus Jakarta Sans"],
+          "body": ["Inter"],
+          "label": ["Inter"]
+        },
+        borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+      },
+    },
+  }
+</script>
+<style>
+  /* ─── Base ─── */
+  *, *::before, *::after { box-sizing: border-box; }
+
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    display: inline-block;
+    line-height: 1;
+  }
+
+  /* ─── Mesh gradient ─── */
+  .mesh-gradient {
+    background-color: #131313;
+    background-image:
+      radial-gradient(at 0% 0%, rgba(104,211,252,0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(255,85,69,0.15) 0px, transparent 50%),
+      radial-gradient(at 50% 50%, rgba(29,156,195,0.05) 0px, transparent 50%);
+  }
+
+  /* ─── Scrollbar ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #0e0e0e; }
+  ::-webkit-scrollbar-thumb { background: #ff5545; border-radius: 3px; }
+
+  /* ─── Custom cursor ─── */
+  #cursor-dot {
+    pointer-events: none; position: fixed; z-index: 9999;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #ffb4aa; transform: translate(-50%,-50%);
+    transition: transform .1s, width .2s, height .2s, opacity .2s;
+  }
+  #cursor-ring {
+    pointer-events: none; position: fixed; z-index: 9998;
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1.5px solid rgba(255,180,170,0.5);
+    transform: translate(-50%,-50%);
+    transition: left .12s ease-out, top .12s ease-out, width .2s, height .2s, opacity .2s;
+  }
+  body:has(a:hover) #cursor-ring,
+  body:has(button:hover) #cursor-ring { width: 54px; height: 54px; border-color: rgba(255,85,69,0.7); }
+
+  /* ─── Parallax layers ─── */
+  .parallax-layer { will-change: transform; }
+
+  /* ─── Floating orbs ─── */
+  .orb {
+    position: absolute; border-radius: 50%; filter: blur(80px);
+    pointer-events: none; will-change: transform;
+    animation: orbFloat linear infinite;
+  }
+  @keyframes orbFloat {
+    0%   { transform: translateY(0) scale(1); }
+    50%  { transform: translateY(-30px) scale(1.05); }
+    100% { transform: translateY(0) scale(1); }
+  }
+
+  /* ─── Noise grain overlay ─── */
+  .noise::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: .3; z-index: 0;
+  }
+
+  /* ─── Scroll reveal ─── */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-50px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(50px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+  .reveal-scale { opacity: 0; transform: scale(.9); transition: opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1); }
+  .reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+  /* stagger delays */
+  .stagger-1 { transition-delay: .1s !important; }
+  .stagger-2 { transition-delay: .2s !important; }
+  .stagger-3 { transition-delay: .3s !important; }
+  .stagger-4 { transition-delay: .4s !important; }
+  .stagger-5 { transition-delay: .5s !important; }
+  .stagger-6 { transition-delay: .6s !important; }
+
+  /* ─── Hero text animation ─── */
+  .hero-word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(60px) rotate(3deg);
+    animation: wordReveal .8s cubic-bezier(.16,1,.3,1) forwards;
+  }
+  @keyframes wordReveal {
+    to { opacity: 1; transform: translateY(0) rotate(0deg); }
+  }
+
+  /* ─── Counter animation ─── */
+  .stat-number { font-variant-numeric: tabular-nums; }
+
+  /* ─── Glitch effect on logo ─── */
+  .glitch {
+    position: relative;
+    cursor: default;
+  }
+  .glitch:hover::before,
+  .glitch:hover::after {
+    content: attr(data-text);
+    position: absolute; top: 0; left: 0;
+    animation: glitch1 .3s steps(2) forwards;
+  }
+  .glitch:hover::before { color: #68d3fc; clip-path: polygon(0 0,100% 0,100% 35%,0 35%); transform: translate(-2px,0); }
+  .glitch:hover::after  { color: #ff5545; clip-path: polygon(0 65%,100% 65%,100% 100%,0 100%); transform: translate(2px,0); }
+  @keyframes glitch1 { 0%,100%{opacity:0} 50%{opacity:1} }
+
+  /* ─── Progress bar ─── */
+  #progress-bar {
+    position: fixed; top: 0; left: 0; z-index: 200;
+    height: 2px; width: 0%;
+    background: linear-gradient(90deg, #ff5545, #68d3fc);
+    transition: width .1s linear;
+  }
+
+  /* ─── Navbar scroll effect ─── */
+  nav { transition: padding .3s, background .3s, box-shadow .3s; }
+  nav.scrolled { padding-top: .5rem !important; padding-bottom: .5rem !important; }
+
+  /* ─── Card tilt ─── */
+  .tilt-card { transform-style: preserve-3d; transition: transform .1s ease-out; }
+
+  /* ─── Marquee ─── */
+  .marquee-track {
+    display: flex; gap: 3rem; width: max-content;
+    animation: marquee 20s linear infinite;
+  }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* ─── Floating particles ─── */
+  .particle {
+    position: absolute; border-radius: 50%;
+    pointer-events: none; will-change: transform;
+  }
+
+  /* ─── Review cards scroll ─── */
+  .reviews-track {
+    display: flex; gap: 1.5rem; overflow: hidden;
+  }
+
+  /* ─── Typewriter cursor ─── */
+  .typewriter::after {
+    content: '|'; animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* ─── Magnetic button ─── */
+  .magnetic { transition: transform .3s cubic-bezier(.34,1.56,.64,1); display: inline-block; }
+
+  /* ─── Section divider ─── */
+  .section-glow { box-shadow: 0 0 80px rgba(255,85,69,0.08); }
+
+</style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary/30 selection:text-primary-fixed overflow-x-hidden">
+
+<!-- Progress bar -->
+<div id="progress-bar"></div>
+
+<!-- Custom cursor (desktop only) -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- ══════════════════════════════════════
+     TOP NAV
+════════════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 w-full z-50 bg-surface-dim/40 backdrop-blur-xl dark:bg-zinc-950/40 shadow-[0px_20px_40px_rgba(255,85,69,0.08)]">
+  <div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+    <div class="glitch text-2xl font-bold tracking-tighter text-on-surface dark:text-[#e5e2e1] font-headline select-none" data-text="TKW System">
+      TKW System
+    </div>
+    <div class="hidden md:flex items-center space-x-8 font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-wide">
+      <a class="nav-link text-[#ffb4aa] border-b-2 border-[#ffb4aa] pb-1 transition-all" href="#services">Serviços</a>
+      <a class="nav-link text-[#e5e2e1]/70 hover:text-[#e5e2e1] transition-all duration-300" href="#portfolio">Portfólio</a>
+      <a class="nav-link text-[#e5e2e1]/70 hover:text-[#e5e2e1] transition-all duration-300" href="#about">Sobre</a>
+      <a class="nav-link text-[#e5e2e1]/70 hover:text-[#e5e2e1] transition-all duration-300" href="#contact">Contato</a>
+    </div>
+    <a href="#contact">
+    <button class="magnetic bg-gradient-to-r from-primary-container to-inverse-primary text-on-primary-fixed px-6 py-2.5 rounded-xl font-bold tracking-tight transition-all hover:shadow-[0_0_20px_rgba(255,85,69,0.4)]">
+      Solicitar Orçamento
+    </button>
+    </a>
+  </div>
+</nav>
+
+<main class="mesh-gradient relative">
+
+<!-- ══════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<section class="relative min-h-screen flex items-center pt-20 px-8 overflow-hidden noise" id="hero">
+
+  <!-- Parallax orbs -->
+  <div class="orb parallax-layer w-96 h-96 bg-primary/20 -top-20 -right-20" data-speed=".3" style="animation-duration:8s"></div>
+  <div class="orb parallax-layer w-96 h-96 bg-tertiary/20 -bottom-20 -left-20" data-speed=".15" style="animation-duration:11s; animation-delay:-4s"></div>
+  <div class="orb parallax-layer w-48 h-48 bg-inverse-primary/10 top-1/2 left-1/3" data-speed=".5" style="animation-duration:6s; animation-delay:-2s"></div>
+
+  <!-- Floating particles container -->
+  <div id="particles-hero" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+  <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+    <div>
+      <span class="reveal inline-block py-1 px-3 mb-6 rounded-full bg-tertiary/10 border border-tertiary/20 text-tertiary text-[10px] font-bold tracking-[0.2em] uppercase">
+        Próxima Geração de Desenvolvimento
+      </span>
+
+      <h1 class="text-6xl md:text-7xl font-headline font-extrabold tracking-tighter mb-6 leading-[1.1] text-on-surface">
+        <span id="hero-line1" class="block overflow-hidden"></span>
+        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-primary to-tertiary overflow-hidden">
+          <span id="hero-line2"></span>
+        </span>
+        <span id="hero-line3" class="block overflow-hidden"></span>
+      </h1>
+
+      <p class="reveal stagger-3 text-lg text-on-surface-variant max-w-lg mb-10 leading-relaxed font-light">
+        Desenvolvo ecossistemas digitais robustos, do front-end imersivo ao back-end escalável. Elevo sua operação com tecnologia de ponta e design focado em resultados tangíveis.
+      </p>
+
+      <div class="reveal stagger-4 flex flex-wrap gap-4">
+       <a href="#contact">
+        <button class="magnetic bg-gradient-to-r from-primary-container to-inverse-primary text-on-primary-fixed px-8 py-4 rounded-xl font-bold text-lg hover:shadow-[0_10px_30px_rgba(255,85,69,0.3)] transition-all active:scale-95">
+          Solicitar Orçamento
+        </button>
+        </a>
+        <a href="#portfolio">
+  <button class="magnetic bg-surface-variant/20 backdrop-blur-md border border-outline-variant/30 text-on-surface px-8 py-4 rounded-xl font-bold text-lg hover:bg-surface-variant/40 transition-all active:scale-95">
+    Ver Projetos
+  </button>
+</a>
+      </div>
+    </div>
+
+    <div class="relative hidden lg:block">
+      <div class="relative z-10 reveal-scale bg-surface-container-low p-4 rounded-2xl border border-outline-variant/10 shadow-2xl tilt-card">
+        <img alt="Mockup de Dashboard"
+          class="rounded-xl grayscale hover:grayscale-0 transition-all duration-700 cursor-pointer"
+          src="imagem/dash.png"/>
+        <div class="absolute -bottom-6 -right-6 bg-surface-bright/80 backdrop-blur-xl p-6 rounded-2xl border border-outline-variant/20 shadow-xl max-w-[200px]">
+          <div class="flex items-center gap-2 text-primary mb-2">
+            <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">bolt</span>
+            <span class="text-[10px] font-bold tracking-widest uppercase">Performance</span>
+          </div>
+          <div class="text-2xl font-black text-on-surface stat-number" data-count="99.9" data-suffix="%">0%</div>
+          <div class="text-[10px] text-on-surface-variant">Otimização de sistema garantida</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     MARQUEE TECH STACK
+════════════════════════════════════════ -->
+<div class="py-8 border-y border-outline-variant/10 overflow-hidden bg-surface-container-lowest/50">
+  <div class="marquee-track text-on-surface-variant/40 font-bold tracking-widest text-xs uppercase select-none">
+    <span>React</span><span>·</span><span>Node.js</span><span>·</span><span>TypeScript</span><span>·</span>
+    <span>PostgreSQL</span><span>·</span><span>Docker</span><span>·</span><span>AWS</span><span>·</span>
+    <span>Next.js</span><span>·</span><span>GraphQL</span><span>·</span><span>Redis</span><span>·</span>
+    <span>Figma</span><span>·</span><span>Tailwind</span><span>·</span><span>Python</span><span>·</span>
+    <!-- duplicate for seamless loop -->
+    <span>React</span><span>·</span><span>Node.js</span><span>·</span><span>TypeScript</span><span>·</span>
+    <span>PostgreSQL</span><span>·</span><span>Docker</span><span>·</span><span>AWS</span><span>·</span>
+    <span>Next.js</span><span>·</span><span>GraphQL</span><span>·</span><span>Redis</span><span>·</span>
+    <span>Figma</span><span>·</span><span>Tailwind</span><span>·</span><span>Python</span><span>·</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SERVICES BENTO GRID
+════════════════════════════════════════ -->
+<section class="py-32 px-8" id="services">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+      <div class="max-w-2xl">
+        <h2 class="reveal text-4xl md:text-5xl font-headline font-bold tracking-tight text-on-surface mb-4">Serviços Especializados</h2>
+        <p class="reveal stagger-1 text-on-surface-variant text-lg font-light">Aplico as melhores práticas do mercado e um stack tecnológico moderno para entregar produtos que encantam e performam.</p>
+      </div>
+      <div class="reveal stagger-2 text-primary font-bold tracking-widest text-xs uppercase flex items-center gap-2">
+        Capacidades <span class="w-12 h-[1px] bg-primary/30"></span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="reveal stagger-1 md:col-span-2 bg-surface-container-low p-10 rounded-3xl border border-outline-variant/10 hover:border-primary/30 transition-all duration-500 group flex flex-col justify-between tilt-card">
+        <div>
+          <span class="material-symbols-outlined text-4xl text-primary mb-6 block">developer_board</span>
+          <h3 class="text-3xl font-bold text-on-surface mb-4">Desenvolvimento de Sistemas</h3>
+          <p class="text-on-surface-variant max-w-md">Arquiteturas robustas e escaláveis construídas com as melhores práticas do mercado para produtos que encantam e performam.</p>
+        </div>
+        <div class="mt-8 flex gap-3">
+          <span class="px-3 py-1 bg-surface-variant/40 rounded-full text-[10px] font-medium text-on-surface-variant uppercase">Escalável</span>
+          <span class="px-3 py-1 bg-surface-variant/40 rounded-full text-[10px] font-medium text-on-surface-variant uppercase">Seguro</span>
+        </div>
+      </div>
+
+      <div class="reveal stagger-2 bg-tertiary-container/10 backdrop-blur-md p-10 rounded-3xl border border-tertiary/10 hover:border-tertiary/40 transition-all duration-500 flex flex-col items-center text-center justify-center tilt-card">
+        <span class="material-symbols-outlined text-5xl text-tertiary mb-4">monitoring</span>
+        <h3 class="text-xl font-bold text-on-surface">Dashboards Empresariais</h3>
+        <p class="text-sm text-on-surface-variant mt-2">Visualizações de dados em tempo real que transformam complexidade em clareza estratégica.</p>
+      </div>
+
+      <div class="reveal stagger-3 bg-surface-container-low p-8 rounded-3xl border border-outline-variant/10 hover:bg-surface-container transition-all tilt-card">
+        <span class="material-symbols-outlined text-3xl text-primary/80 mb-4 block">polyline</span>
+        <h3 class="text-xl font-bold text-on-surface">Web Design</h3>
+        <p class="text-sm text-on-surface-variant mt-2">Estética sofisticada alinhada com as tendências globais de design de produto.</p>
+      </div>
+
+      <div class="reveal stagger-4 bg-surface-container-low p-8 rounded-3xl border border-outline-variant/10 hover:bg-surface-container transition-all tilt-card">
+        <span class="material-symbols-outlined text-3xl text-primary/80 mb-4 block">database</span>
+        <h3 class="text-xl font-bold text-on-surface">Back-end</h3>
+        <p class="text-sm text-on-surface-variant mt-2">APIs robustas e bancos de dados otimizados para alta concorrência e disponibilidade.</p>
+      </div>
+
+      <div class="reveal stagger-5 bg-surface-container-low p-8 rounded-3xl border border-outline-variant/10 hover:bg-surface-container transition-all tilt-card">
+        <span class="material-symbols-outlined text-3xl text-primary/80 mb-4 block">javascript</span>
+        <h3 class="text-xl font-bold text-on-surface">Front-end</h3>
+        <p class="text-sm text-on-surface-variant mt-2">Interfaces imersivas e performáticas que convertem visitantes em clientes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     ABOUT
+════════════════════════════════════════ -->
+<section class="py-32 px-8 bg-surface-container-lowest relative overflow-hidden" id="about">
+  <div class="orb w-80 h-80 bg-tertiary/10 top-0 right-0" style="animation-duration:10s"></div>
+  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center relative z-10">
+    <div class="relative reveal-left">
+      <img alt="Equipe Trabalhando"
+        class="rounded-3xl grayscale brightness-75 hover:grayscale-0 transition-all duration-1000 border border-outline-variant/10"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAh3E9DZQd3roKjlOHn8toY3SOroVEDNVVdEjoJ2or0J46ZqynjS7bqvcBBZspjdo9q5dOdXxIpoCWX0hzuT9qt0omO5y3QNJaAmFN4uHkoZpwCwSTfiZSsfXCtq4cg0n1ntG87uf7KzYd78rHfaZPm3L6B6ldL-8Hvyv_7umU28EzSryicY7tR1LUM-hB_S3HK1ch2hkQaABOgxeKbMVDdpGFrnYs9Jvjf2dXVC_OUMMPTZmvT8azj1IwYjhs6ojv1w0mtudbOvN4"/>
+      <div class="absolute -top-10 -left-10 w-40 h-40 border-l-2 border-t-2 border-primary/30"></div>
+      <div class="absolute -bottom-10 -right-10 w-40 h-40 border-r-2 border-b-2 border-tertiary/30"></div>
+    </div>
+    <div class="reveal-right">
+      <h2 class="text-4xl font-headline font-bold text-on-surface mb-8">Expertise &amp; Compromisso</h2>
+      <p class="text-on-surface-variant text-lg leading-relaxed mb-6 font-light">Minha trajetória é definida pela busca incessante pela excelência técnica. Como desenvolvedor independente, transformo visões complexas em arquiteturas de software sólidas, priorizando qualidade de código e performance em cada entrega.</p>
+      <p class="text-on-surface-variant text-lg leading-relaxed mb-10 font-light">Ofereço um atendimento consultivo e direto, onde cada linha de comando é escrita com propósito estratégico. Meu foco é entregar resultados que não apenas atendam requisitos, mas impulsionem o sucesso real do seu negócio.</p>
+
+      <!-- Animated stats -->
+      <div class="grid grid-cols-3 gap-6 mt-4">
+        <div class="text-center">
+          <div class="text-3xl font-black text-primary stat-number" data-count="19" data-suffix="+">0</div>
+          <div class="text-xs text-on-surface-variant mt-1 uppercase tracking-wider">Projetos</div>
+        </div>
+        <div class="text-center">
+          <div class="text-3xl font-black text-tertiary stat-number" data-count="2" data-suffix=" anos">0</div>
+          <div class="text-xs text-on-surface-variant mt-1 uppercase tracking-wider">Experiência</div>
+        </div>
+        <div class="text-center">
+          <div class="text-3xl font-black text-primary stat-number" data-count="100" data-suffix="%">0</div>
+          <div class="text-xs text-on-surface-variant mt-1 uppercase tracking-wider">Satisfação</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     DIFFERENTIALS
+════════════════════════════════════════ -->
+<section class="py-32 px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-20">
+      <h2 class="reveal text-4xl font-headline font-bold text-on-surface mb-4">Diferenciais do meu trabalho</h2>
+      <div class="reveal stagger-1 w-20 h-1 bg-gradient-to-r from-primary to-tertiary mx-auto rounded-full"></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="reveal stagger-1 p-8 bg-surface-container-low rounded-2xl transition-all hover:translate-y-[-8px] hover:shadow-[0_20px_40px_rgba(255,85,69,0.1)] tilt-card">
+        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-6">
+          <span class="material-symbols-outlined">speed</span>
+        </div>
+        <h4 class="text-xl font-bold text-on-surface mb-3">Alta Performance</h4>
+        <p class="text-on-surface-variant text-sm leading-relaxed">Sistemas otimizados para velocidade extrema, reduzindo latência e melhorando a UX.</p>
+      </div>
+      <div class="reveal stagger-2 p-8 bg-surface-container-low rounded-2xl transition-all hover:translate-y-[-8px] hover:shadow-[0_20px_40px_rgba(104,211,252,0.1)] tilt-card">
+        <div class="w-12 h-12 bg-tertiary/10 rounded-xl flex items-center justify-center text-tertiary mb-6">
+          <span class="material-symbols-outlined">code</span>
+        </div>
+        <h4 class="text-xl font-bold text-on-surface mb-3">Código Limpo e Escalável</h4>
+        <p class="text-on-surface-variant text-sm leading-relaxed">Arquitetura modular que permite que seu negócio cresça sem limitações técnicas.</p>
+      </div>
+      <div class="reveal stagger-3 p-8 bg-surface-container-low rounded-2xl transition-all hover:translate-y-[-8px] hover:shadow-[0_20px_40px_rgba(255,85,69,0.1)] tilt-card">
+        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-6">
+          <span class="material-symbols-outlined">palette</span>
+        </div>
+        <h4 class="text-xl font-bold text-on-surface mb-3">Design Moderno</h4>
+        <p class="text-on-surface-variant text-sm leading-relaxed">Estética sofisticada alinhada com as tendências globais de design de produto.</p>
+      </div>
+      <div class="reveal stagger-4 p-8 bg-surface-container-low rounded-2xl transition-all hover:translate-y-[-8px] hover:shadow-[0_20px_40px_rgba(104,211,252,0.1)] tilt-card">
+        <div class="w-12 h-12 bg-tertiary/10 rounded-xl flex items-center justify-center text-tertiary mb-6">
+          <span class="material-symbols-outlined">support_agent</span>
+        </div>
+        <h4 class="text-xl font-bold text-on-surface mb-3">Suporte e Manutenção</h4>
+        <p class="text-on-surface-variant text-sm leading-relaxed">Não apenas entregamos, cuidamos do seu sistema para que ele nunca pare.</p>
+      </div>
+      <div class="reveal stagger-5 p-8 bg-surface-container-low rounded-2xl transition-all hover:translate-y-[-8px] hover:shadow-[0_20px_40px_rgba(255,85,69,0.1)] tilt-card">
+        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-6">
+          <span class="material-symbols-outlined">settings_suggest</span>
+        </div>
+        <h4 class="text-xl font-bold text-on-surface mb-3">Soluções Personalizadas</h4>
+        <p class="text-on-surface-variant text-sm leading-relaxed">Cada projeto é único, desenhado sob medida para suas necessidades específicas.</p>
+      </div>
+      <div class="reveal stagger-6 p-8 bg-surface-container-low rounded-2xl transition-all hover:translate-y-[-8px] flex items-center justify-center border-2 border-dashed border-outline-variant/20">
+        <div class="text-center">
+          <p class="text-on-surface-variant font-medium mb-4">Pronto para começar?</p>
+          <a class="text-primary font-bold hover:underline flex items-center gap-2" href="#contact">
+            Fale conosco <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     PORTFOLIO
+════════════════════════════════════════ -->
+<section class="py-32 px-8 bg-surface-dim" id="portfolio">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="reveal text-5xl font-headline font-bold text-center text-on-surface mb-20">Portfolio Showcase</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+      <div class="reveal-left group cursor-pointer">
+        <div class="relative overflow-hidden rounded-3xl aspect-video mb-6">
+          <img alt="Sistema de Fintech"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0"
+            src="imagem/landing.png"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80"></div>
+          <div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div class="absolute bottom-6 left-6">
+            <span class="text-[10px] font-bold tracking-widest text-primary uppercase bg-background/80 px-3 py-1 rounded-full backdrop-blur-md">Fintech</span>
+          </div>
+        </div>
+        <h3 class="text-2xl font-bold text-on-surface mb-2">Landing Pages Modernas</h3>
+        <p class="text-on-surface-variant font-light">Páginas rápidas, responsivas e otimizadas para conversão.</p>
+      </div>
+      <div class="reveal-right group cursor-pointer">
+        <div class="relative overflow-hidden rounded-3xl aspect-video mb-6">
+          <img alt="Dashboard de Logística"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0"
+            src="imagem/dash.png"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80"></div>
+          <div class="absolute inset-0 bg-tertiary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div class="absolute bottom-6 left-6">
+            <span class="text-[10px] font-bold tracking-widest text-tertiary uppercase bg-background/80 px-3 py-1 rounded-full backdrop-blur-md">Logística</span>
+          </div>
+        </div>
+        <h3 class="text-2xl font-bold text-on-surface mb-2">Business Intelligence (BI)</h3>
+        <p class="text-on-surface-variant font-light">Dashboards inteligentes para análise de dados e tomada de decisão em tempo real.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     REVIEWS (SCROLL CAROUSEL)
+════════════════════════════════════════ -->
+<section class="py-32 px-8 overflow-hidden" id="reviews">
+  <div class="max-w-7xl mx-auto mb-16 text-center">
+    <h2 class="reveal text-4xl font-headline font-bold text-on-surface mb-4">O que dizem os clientes</h2>
+    <p class="reveal stagger-1 text-on-surface-variant font-light">Resultados reais de pessoas reais.</p>
+  </div>
+
+  <!-- Infinite scroll row 1 -->
+  <div class="relative overflow-hidden mb-6">
+    <div class="reviews-marquee flex gap-6 w-max" style="animation: reviewScroll 30s linear infinite;">
+      <!-- cards duplicated for seamless loop -->
+      <div class="review-card flex-shrink-0 w-80 bg-surface-container-low p-6 rounded-2xl border border-outline-variant/10">
+        <div class="flex gap-1 text-primary mb-3">★★★★★</div>
+        <p class="text-on-surface-variant text-sm leading-relaxed mb-4">"O sistema entregue superou todas as expectativas. Performance incrível e código impecável."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-tertiary flex items-center justify-center text-xs font-bold text-on-primary-fixed">RM</div>
+          <div><div class="text-sm font-bold text-on-surface">Rafael M.</div><div class="text-xs text-on-surface-variant">CTO, StartupX</div></div>
+        </div>
+      </div>
+      <div class="review-card flex-shrink-0 w-80 bg-surface-container-low p-6 rounded-2xl border border-outline-variant/10">
+        <div class="flex gap-1 text-tertiary mb-3">★★★★★</div>
+        <p class="text-on-surface-variant text-sm leading-relaxed mb-4">"Dashboard empresarial transformou nossa tomada de decisão. Recomendo sem hesitar."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-tertiary to-primary flex items-center justify-center text-xs font-bold text-on-primary-fixed">AC</div>
+          <div><div class="text-sm font-bold text-on-surface">Ana C.</div><div class="text-xs text-on-surface-variant">CEO, FinGroup</div></div>
+        </div>
+      </div>
+      <div class="review-card flex-shrink-0 w-80 bg-surface-container-low p-6 rounded-2xl border border-outline-variant/10">
+        <div class="flex gap-1 text-primary mb-3">★★★★★</div>
+        <p class="text-on-surface-variant text-sm leading-relaxed mb-4">"Entrega no prazo, comunicação clara e produto final de altíssima qualidade. Parceria de longo prazo!"</p>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-inverse-primary to-primary flex items-center justify-center text-xs font-bold text-on-primary-fixed">LP</div>
+          <div><div class="text-sm font-bold text-on-surface">Lucas P.</div><div class="text-xs text-on-surface-variant">Diretor, LogiCorp</div></div>
+        </div>
+      </div>
+      <div class="review-card flex-shrink-0 w-80 bg-surface-container-low p-6 rounded-2xl border border-outline-variant/10">
+        <div class="flex gap-1 text-tertiary mb-3">★★★★★</div>
+        <p class="text-on-surface-variant text-sm leading-relaxed mb-4">"API robusta que aguenta picos de 50k req/s sem travar. Arquitetura de outro nível."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-inverse-primary flex items-center justify-center text-xs font-bold text-on-primary-fixed">MS</div>
+          <div><div class="text-sm font-bold text-on-surface">Marina S.</div><div class="text-xs text-on-surface-variant">Tech Lead, NexoBank</div></div>
+        </div>
+      </div>
+      <!-- duplicate -->
+      <div class="review-card flex-shrink-0 w-80 bg-surface-container-low p-6 rounded-2xl border border-outline-variant/10">
+        <div class="flex gap-1 text-primary mb-3">★★★★★</div>
+        <p class="text-on-surface-variant text-sm leading-relaxed mb-4">"O sistema entregue superou todas as expectativas. Performance incrível e código impecável."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-tertiary flex items-center justify-center text-xs font-bold text-on-primary-fixed">RM</div>
+          <div><div class="text-sm font-bold text-on-surface">Rafael M.</div><div class="text-xs text-on-surface-variant">CTO, StartupX</div></div>
+        </div>
+      </div>
+      <div class="review-card flex-shrink-0 w-80 bg-surface-container-low p-6 rounded-2xl border border-outline-variant/10">
+        <div class="flex gap-1 text-tertiary mb-3">★★★★★</div>
+        <p class="text-on-surface-variant text-sm leading-relaxed mb-4">"Dashboard empresarial transformou nossa tomada de decisão. Recomendo sem hesitar."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-tertiary to-primary flex items-center justify-center text-xs font-bold text-on-primary-fixed">AC</div>
+          <div><div class="text-sm font-bold text-on-surface">Ana C.</div><div class="text-xs text-on-surface-variant">CEO, FinGroup</div></div>
+        </div>
+      </div>
+      <div class="review-card flex-shrink-0 w-80 bg-surface-container-low p-6 rounded-2xl border border-outline-variant/10">
+        <div class="flex gap-1 text-primary mb-3">★★★★★</div>
+        <p class="text-on-surface-variant text-sm leading-relaxed mb-4">"Entrega no prazo, comunicação clara e produto final de altíssima qualidade. Parceria de longo prazo!"</p>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-inverse-primary to-primary flex items-center justify-center text-xs font-bold text-on-primary-fixed">LP</div>
+          <div><div class="text-sm font-bold text-on-surface">Lucas P.</div><div class="text-xs text-on-surface-variant">Diretor, LogiCorp</div></div>
+        </div>
+      </div>
+      <div class="review-card flex-shrink-0 w-80 bg-surface-container-low p-6 rounded-2xl border border-outline-variant/10">
+        <div class="flex gap-1 text-tertiary mb-3">★★★★★</div>
+        <p class="text-on-surface-variant text-sm leading-relaxed mb-4">"API robusta que aguenta picos de 50k req/s sem travar. Arquitetura de outro nível."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-inverse-primary flex items-center justify-center text-xs font-bold text-on-primary-fixed">MS</div>
+          <div><div class="text-sm font-bold text-on-surface">Marina S.</div><div class="text-xs text-on-surface-variant">Tech Lead, NexoBank</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 2 reverse -->
+  <div class="relative overflow-hidden">
+    <div class="reviews-marquee flex gap-6 w-max" style="animation: reviewScroll 25s linear infinite reverse;">
+      <div class="review-card flex-shrink-0 w-80 bg-surface-container-low p-6 rounded-2xl border border-outline-variant/10">
+        <div class="flex gap-1 text-primary mb-3">★★★★★</div>
+        <p class="text-on-surface-variant text-sm leading-relaxed mb-4">"Front-end deslumbrante. Os usuários ficaram encantados já no primeiro acesso. Conversão triplicou."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-tertiary to-inverse-primary flex items-center justify-center text-xs font-bold text-on-primary-fixed">FO</div>
+          <div><div class="text-sm font-bold text-on-surface">Felipe O.</div><div class="text-xs text-on-surface-variant">CMO, PixelBrand</div></div>
+        </div>
+      </div>
+      <div class="review-card flex-shrink-0 w-80 bg-surface-container-low p-6 rounded-2xl border border-outline-variant/10">
+        <div class="flex gap-1 text-tertiary mb-3">★★★★★</div>
+        <p class="text-on-surface-variant text-sm leading-relaxed mb-4">"Suporte excepcional pós-entrega. Qualquer ajuste é resolvido em horas. Melhor investimento do ano."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-tertiary flex items-center justify-center text-xs font-bold text-on-primary-fixed">JB</div>
+          <div><div class="text-sm font-bold text-on-surface">Julia B.</div><div class="text-xs text-on-surface-variant">Fundadora, EduPlat</div></div>
+        </div>
+      </div>
+      <div class="review-card flex-shrink-0 w-80 bg-surface-container-low p-6 rounded-2xl border border-outline-variant/10">
+        <div class="flex gap-1 text-primary mb-3">★★★★★</div>
+        <p class="text-on-surface-variant text-sm leading-relaxed mb-4">"Migração de sistema legado sem downtime. Absolutamente incrível como executou tudo com precisão."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-inverse-primary to-tertiary flex items-center justify-center text-xs font-bold text-on-primary-fixed">CR</div>
+          <div><div class="text-sm font-bold text-on-surface">Carlos R.</div><div class="text-xs text-on-surface-variant">CIO, RetailMax</div></div>
+        </div>
+      </div>
+      <!-- duplicate -->
+      <div class="review-card flex-shrink-0 w-80 bg-surface-container-low p-6 rounded-2xl border border-outline-variant/10">
+        <div class="flex gap-1 text-primary mb-3">★★★★★</div>
+        <p class="text-on-surface-variant text-sm leading-relaxed mb-4">"Front-end deslumbrante. Os usuários ficaram encantados já no primeiro acesso. Conversão triplicou."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-tertiary to-inverse-primary flex items-center justify-center text-xs font-bold text-on-primary-fixed">FO</div>
+          <div><div class="text-sm font-bold text-on-surface">Felipe O.</div><div class="text-xs text-on-surface-variant">CMO, PixelBrand</div></div>
+        </div>
+      </div>
+      <div class="review-card flex-shrink-0 w-80 bg-surface-container-low p-6 rounded-2xl border border-outline-variant/10">
+        <div class="flex gap-1 text-tertiary mb-3">★★★★★</div>
+        <p class="text-on-surface-variant text-sm leading-relaxed mb-4">"Suporte excepcional pós-entrega. Qualquer ajuste é resolvido em horas. Melhor investimento do ano."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-tertiary flex items-center justify-center text-xs font-bold text-on-primary-fixed">JB</div>
+          <div><div class="text-sm font-bold text-on-surface">Julia B.</div><div class="text-xs text-on-surface-variant">Fundadora, EduPlat</div></div>
+        </div>
+      </div>
+      <div class="review-card flex-shrink-0 w-80 bg-surface-container-low p-6 rounded-2xl border border-outline-variant/10">
+        <div class="flex gap-1 text-primary mb-3">★★★★★</div>
+        <p class="text-on-surface-variant text-sm leading-relaxed mb-4">"Migração de sistema legado sem downtime. Absolutamente incrível como executou tudo com precisão."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-inverse-primary to-tertiary flex items-center justify-center text-xs font-bold text-on-primary-fixed">CR</div>
+          <div><div class="text-sm font-bold text-on-surface">Carlos R.</div><div class="text-xs text-on-surface-variant">CIO, RetailMax</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     CTA & CONTACT
+════════════════════════════════════════ -->
+<section class="py-32 px-8" id="contact">
+  <div class="max-w-5xl mx-auto">
+    <div class="bg-surface-container-high rounded-[2.5rem] p-12 md:p-20 relative overflow-hidden border border-outline-variant/10 shadow-[0_40px_100px_rgba(255,85,69,0.1)] section-glow">
+      <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary/10 to-transparent pointer-events-none"></div>
+      <div class="orb w-64 h-64 bg-tertiary/10 -top-10 -left-10" style="animation-duration:9s"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 relative z-10">
+        <div class="reveal-left">
+          <h2 class="text-4xl md:text-5xl font-headline font-extrabold text-on-surface mb-6 leading-tight">Transforme sua ideia em um sistema real.</h2>
+          <p class="text-on-surface-variant text-lg font-light mb-10">Estou pronto para o seu próximo desafio técnico. Preencha o formulário e entrarei em contato em até 24h.</p>
+          <div class="space-y-4">
+            <div class="flex items-center gap-4 text-on-surface">
+              <span class="material-symbols-outlined text-primary">mail</span>
+              <span>tkwsystemcontato@gmail.com</span>
+            </div>
+            <div class="flex items-center gap-4 text-on-surface">
+              <span class="material-symbols-outlined text-primary">location_on</span>
+              <span>Taquari, RS - Brasil</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="reveal-right space-y-6" id="contact-form">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2">Nome Completo</label>
+            <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant/30 focus:border-primary focus:ring-0 text-on-surface py-3 px-0 transition-all placeholder:text-on-surface-variant/30 outline-none"
+              placeholder="Seu nome" type="text"/>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2">E-mail Profissional</label>
+            <input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant/30 focus:border-primary focus:ring-0 text-on-surface py-3 px-0 transition-all placeholder:text-on-surface-variant/30 outline-none"
+              placeholder="seu@email.com" type="email"/>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2">Sua Mensagem</label>
+            <textarea class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant/30 focus:border-primary focus:ring-0 text-on-surface py-3 px-0 transition-all placeholder:text-on-surface-variant/30 resize-none outline-none"
+              placeholder="Descreva brevemente seu projeto" rows="4"></textarea>
+          </div>
+          <button class="magnetic w-full bg-gradient-to-r from-primary-container to-inverse-primary text-on-primary-fixed font-bold py-4 rounded-xl text-lg hover:shadow-[0_10px_20px_rgba(255,85,69,0.4)] transition-all active:scale-95" type="submit">
+            Enviar Mensagem
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer class="bg-surface-dim dark:bg-[#131313] w-full py-12 px-8 border-t border-outline-variant/10">
+  <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 w-full max-w-7xl mx-auto">
+    <div class="text-lg font-black text-[#e5e2e1] uppercase tracking-widest font-headline glitch" data-text="TKW System">TKW System</div>
+    <div class="flex space-x-8">
+      <a class="font-['Inter'] text-xs text-[#e5e2e1]/50 hover:text-[#ffb4aa] transition-colors" href="#">Política de Privacidade</a>
+      <a class="font-['Inter'] text-xs text-[#e5e2e1]/50 hover:text-[#ffb4aa] transition-colors" href="#">Termos de Serviço</a>
+      <a class="font-['Inter'] text-xs text-[#e5e2e1]/50 hover:text-[#ffb4aa] transition-colors" href="#">Política de Cookies</a>
+    </div>
+    <p class="font-['Inter'] text-xs text-[#e5e2e1]/30">© 2025 TKW System. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════
+     JS
+════════════════════════════════════════ -->
+<style>
+  @keyframes reviewScroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+</style>
+<script>
+(function() {
+  'use strict';
+
+  /* ── Progress bar ── */
+  const bar = document.getElementById('progress-bar');
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+    bar.style.width = pct + '%';
+  }, { passive: true });
+
+  /* ── Custom cursor ── */
+  const dot  = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  let mx = -100, my = -100, rx = -100, ry = -100;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  (function animateCursor() {
+    dot.style.left  = mx + 'px';
+    dot.style.top   = my + 'px';
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animateCursor);
+  })();
+
+  /* ── Navbar shrink on scroll ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  /* ── Active nav link ── */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const observerNav = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => {
+          const active = l.getAttribute('href') === '#' + e.target.id;
+          l.classList.toggle('text-[#ffb4aa]', active);
+          l.classList.toggle('border-b-2', active);
+          l.classList.toggle('border-[#ffb4aa]', active);
+          l.classList.toggle('pb-1', active);
+          l.classList.toggle('text-[#e5e2e1]/70', !active);
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => observerNav.observe(s));
+
+  /* ── Scroll reveal ── */
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  /* ── Hero word-by-word animation ── */
+  const heroLines = [
+    { el: 'hero-line1', text: 'Soluções Digitais Inteligentes', delay: 200 },
+    { el: 'hero-line3', text: 'para o Seu Negócio',delay: 800 },
+  ];
+  heroLines.forEach(({ el, text, delay }) => {
+    const container = document.getElementById(el);
+    if (!container) return;
+    text.split(' ').forEach((word, i) => {
+      const span = document.createElement('span');
+      span.className = 'hero-word';
+      span.textContent = word + '\u00a0';
+      span.style.animationDelay = (delay + i * 100) + 'ms';
+      container.appendChild(span);
+    });
+  });
+
+  /* ── Parallax on scroll ── */
+  const parallaxEls = document.querySelectorAll('.parallax-layer[data-speed]');
+  window.addEventListener('scroll', () => {
+    const sy = window.scrollY;
+    parallaxEls.forEach(el => {
+      const speed = parseFloat(el.dataset.speed) || 0.2;
+      el.style.transform = `translateY(${sy * speed}px)`;
+    });
+  }, { passive: true });
+
+  /* ── Mouse parallax (hero orbs) ── */
+  document.addEventListener('mousemove', e => {
+    const cx = (e.clientX / window.innerWidth  - 0.5) * 30;
+    const cy = (e.clientY / window.innerHeight - 0.5) * 20;
+    parallaxEls.forEach(el => {
+      const speed = parseFloat(el.dataset.speed) || 0.2;
+      const base  = window.scrollY * speed;
+      el.style.transform = `translate(${cx * speed * 5}px, ${base + cy * speed * 5}px)`;
+    });
+  });
+
+  /* ── Floating particles ── */
+  const particleContainer = document.getElementById('particles-hero');
+  if (particleContainer) {
+    for (let i = 0; i < 25; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 4 + 1;
+      const x    = Math.random() * 100;
+      const dur  = Math.random() * 15 + 8;
+      const delay= Math.random() * 10;
+      const color= Math.random() > 0.5 ? 'rgba(255,180,170,0.4)' : 'rgba(104,211,252,0.3)';
+      p.style.cssText = `
+        width:${size}px; height:${size}px;
+        left:${x}%; top:${Math.random()*100}%;
+        background:${color};
+        animation: particleDrift ${dur}s ease-in-out ${delay}s infinite alternate;
+      `;
+      particleContainer.appendChild(p);
+    }
+    const particleStyle = document.createElement('style');
+    particleStyle.textContent = `
+      @keyframes particleDrift {
+        0%   { transform: translateY(0) translateX(0) scale(1); opacity:.6; }
+        100% { transform: translateY(-80px) translateX(20px) scale(1.3); opacity:.1; }
+      }
+    `;
+    document.head.appendChild(particleStyle);
+  }
+
+  /* ── Counter animation ── */
+  const counters = document.querySelectorAll('.stat-number[data-count]');
+  const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      counterObserver.unobserve(e.target);
+      const el      = e.target;
+      const target  = parseFloat(el.dataset.count);
+      const suffix  = el.dataset.suffix || '';
+      const isFloat = target % 1 !== 0;
+      const dur     = 1600;
+      const step    = 16;
+      const steps   = dur / step;
+      let current   = 0;
+      const inc     = target / steps;
+      const timer   = setInterval(() => {
+        current += inc;
+        if (current >= target) { current = target; clearInterval(timer); }
+        el.textContent = (isFloat ? current.toFixed(1) : Math.floor(current)) + suffix;
+      }, step);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObserver.observe(c));
+
+  /* ── 3D card tilt ── */
+  document.querySelectorAll('.tilt-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r   = card.getBoundingClientRect();
+      const x   = (e.clientX - r.left) / r.width  - 0.5;
+      const y   = (e.clientY - r.top)  / r.height - 0.5;
+      card.style.transform = `perspective(600px) rotateY(${x * 8}deg) rotateX(${-y * 6}deg) scale(1.02)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+
+  /* ── Magnetic buttons ── */
+  document.querySelectorAll('.magnetic').forEach(btn => {
+    btn.addEventListener('mousemove', e => {
+      const r  = btn.getBoundingClientRect();
+      const ox = (e.clientX - (r.left + r.width  / 2)) * 0.35;
+      const oy = (e.clientY - (r.top  + r.height / 2)) * 0.35;
+      btn.style.transform = `translate(${ox}px, ${oy}px)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+    });
+  });
+
+  /* ── Smooth scroll ── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  /* ── Contact form feedback ── */
+  const form = document.getElementById('contact-form');
+  if (form) {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const btn = form.querySelector('button[type="submit"]');
+      const orig = btn.textContent;
+      btn.textContent = '✓ Mensagem enviada!';
+      btn.style.background = 'linear-gradient(90deg,#1d9cc3,#68d3fc)';
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.style.background = '';
+        form.reset();
+      }, 3000);
+    });
+  }
+
+})();
+</script>
+</body>
+</html>
